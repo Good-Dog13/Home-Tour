@@ -62,7 +62,7 @@ window.HOUSE = {
     {"type": "door", "a": [20,385], "b": [52,385], "side": -1, "hinge": "a", "ext": true},
     {"type": "open", "a": [60,235], "b": [60,385], "side": 1, "hinge": "a", "ext": false},
     {"type": "window", "a": [60,390], "b": [60,426], "side": 1, "hinge": "a", "ext": true},
-    {"type": "door", "a": [216,289], "b": [216,321], "side": -1, "hinge": "a", "ext": false},
+    {"type": "door", "a": [216,281], "b": [216,313], "side": -1, "hinge": "a", "ext": false},
     {"type": "double", "a": [192,337], "b": [192,377], "side": -1, "hinge": "a", "ext": false},
     {"type": "window", "a": [-318,262], "b": [-318,294], "side": 1, "hinge": "a", "ext": true},
     {"type": "window", "a": [-318,294], "b": [-318,326], "side": 1, "hinge": "a", "ext": true},
@@ -129,8 +129,8 @@ window.HOUSE = {
       {"f": "kitchen-7", "x": 150, "y": 475, "dir": -72, "cap": "The fridge, the pantry doors and the metal accent wall"}
     ]},
     {"id": "laundry-room", "name": "Laundry Room", "photos": [
-      {"f": "laundry-room-1", "x": 224, "y": 300, "dir": -30, "cap": "Stepping in through the door in the metal accent wall"},
-      {"f": "laundry-room-2", "x": 224, "y": 310, "dir": 5, "cap": "The window at the far end and the door to the garage"},
+      {"f": "laundry-room-1", "x": 224, "y": 292, "dir": -30, "cap": "Stepping in through the door in the metal accent wall"},
+      {"f": "laundry-room-2", "x": 224, "y": 302, "dir": 5, "cap": "The window at the far end and the door to the garage"},
       {"f": "laundry-room-3", "x": 250, "y": 300, "dir": -90, "cap": "Cabinets, a utility sink and the washer hookups"},
       {"f": "laundry-room-4", "x": 262, "y": 255, "dir": 90, "cap": "Coat hooks beside the door to the garage"}
     ]},
