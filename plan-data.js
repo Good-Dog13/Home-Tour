@@ -62,7 +62,7 @@ window.HOUSE = {
     {"type": "door", "a": [20,385], "b": [52,385], "side": -1, "hinge": "a", "ext": true},
     {"type": "open", "a": [60,235], "b": [60,385], "side": 1, "hinge": "a", "ext": false},
     {"type": "window", "a": [60,390], "b": [60,426], "side": 1, "hinge": "a", "ext": true},
-    {"type": "door", "a": [216,289], "b": [216,321], "side": 1, "hinge": "a", "ext": false},
+    {"type": "door", "a": [216,289], "b": [216,321], "side": -1, "hinge": "a", "ext": false},
     {"type": "double", "a": [192,337], "b": [192,377], "side": -1, "hinge": "a", "ext": false},
     {"type": "window", "a": [-318,262], "b": [-318,294], "side": 1, "hinge": "a", "ext": true},
     {"type": "window", "a": [-318,294], "b": [-318,326], "side": 1, "hinge": "a", "ext": true},
