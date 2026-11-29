@@ -103,84 +103,84 @@ window.HOUSE = {
   ],
   "tour": [
     {"id": "foyer", "name": "Foyer", "photos": [
-      {"f": "foyer-1", "x": 40, "y": 190, "dir": 0, "cap": "The front door, seen from the living room"}
+      {"f": "foyer-1", "x": 40, "y": 190, "dir": 0, "cap": "The foyer, seen from the living room (entrance to laundry room is on the right)"}
     ]},
     {"id": "living-room", "name": "Living Room", "photos": [
       {"f": "living-room-2", "x": 75, "y": 25, "dir": 90, "cap": "Looking across the living room toward the kitchen"},
-      {"f": "living-room-3", "x": 130, "y": 20, "dir": 100, "cap": "The kitchen and dining area, past the columns"},
-      {"f": "living-room-4", "x": 95, "y": 215, "dir": -85, "cap": "The red doors lead to the bedroom hallway"},
+      {"f": "living-room-3", "x": 130, "y": 20, "dir": 100, "cap": "Living room, looking toward the kitchen and dining area"},
+      {"f": "living-room-4", "x": 95, "y": 215, "dir": -85, "cap": "The living room (red doors lead to hallway & all three bedrooms)"},
       {"f": "living-room-1", "x": 100, "y": 300, "dir": -88, "cap": "Looking back into the living room from the kitchen"}
     ]},
     {"id": "dining-area", "name": "Dining Area", "photos": [
       {"f": "dining-area-1", "x": -110, "y": 350, "dir": -10, "cap": "From the dining area, looking toward the front of the house"}
     ]},
     {"id": "den", "name": "Den", "photos": [
-      {"f": "den-1", "x": -125, "y": 310, "dir": 180, "cap": "Looking into the den from its doorway"},
-      {"f": "den-2", "x": -190, "y": 330, "dir": 200, "cap": "The den's big window"},
-      {"f": "den-3", "x": -190, "y": 290, "dir": 165, "cap": "The window wall from another angle"}
+      {"f": "den-1", "x": -125, "y": 310, "dir": 180, "cap": "Looking into the office/sun room from its doorway"},
+      {"f": "den-2", "x": -190, "y": 330, "dir": 200, "cap": "The office/sunroom (looking toward back of house)"},
+      {"f": "den-3", "x": -190, "y": 290, "dir": 165, "cap": "The office/sunroom (looking toward back of house)"}
     ]},
     {"id": "kitchen", "name": "Kitchen", "photos": [
       {"f": "kitchen-2", "x": -110, "y": 285, "dir": 5, "cap": "From the dining area, looking toward the kitchen"},
-      {"f": "kitchen-3", "x": 175, "y": 305, "dir": 95, "cap": "Pantry and fridge on the left, stove ahead, sink on the right"},
-      {"f": "kitchen-4", "x": 130, "y": 290, "dir": 88, "cap": "The stove wall and the curved counter"},
-      {"f": "kitchen-5", "x": 140, "y": 425, "dir": -160, "cap": "From the sink, looking toward the den doors"},
-      {"f": "kitchen-6", "x": 95, "y": 430, "dir": -80, "cap": "From the sink, looking out toward the living room"},
-      {"f": "kitchen-1", "x": 150, "y": 290, "dir": 180, "cap": "Past the counter toward the dining area and den"},
-      {"f": "kitchen-7", "x": 150, "y": 475, "dir": -72, "cap": "The fridge, the pantry doors and the metal accent wall"}
+      {"f": "kitchen-3", "x": 175, "y": 305, "dir": 95, "cap": "Looking into kitchen area (pantry on the left)"},
+      {"f": "kitchen-4", "x": 130, "y": 290, "dir": 88, "cap": "Looking into kitchen area"},
+      {"f": "kitchen-5", "x": 140, "y": 425, "dir": -160, "cap": "From the kitchen, looking toward the office/sunroom doors"},
+      {"f": "kitchen-6", "x": 95, "y": 430, "dir": -80, "cap": "From the kitchen, looking out toward the living room"},
+      {"f": "kitchen-1", "x": 150, "y": 290, "dir": 180, "cap": "Past the counter toward the dining area and office/sunroom"},
+      {"f": "kitchen-7", "x": 150, "y": 475, "dir": -72, "cap": "From the kitchen, looking toward the foyer"}
     ]},
     {"id": "laundry-room", "name": "Laundry Room", "photos": [
-      {"f": "laundry-room-1", "x": 224, "y": 292, "dir": -30, "cap": "Stepping in through the door in the metal accent wall"},
-      {"f": "laundry-room-2", "x": 224, "y": 302, "dir": 5, "cap": "The window at the far end and the door to the garage"},
-      {"f": "laundry-room-3", "x": 250, "y": 300, "dir": -90, "cap": "Cabinets, a utility sink and the washer hookups"},
-      {"f": "laundry-room-4", "x": 262, "y": 255, "dir": 90, "cap": "Coat hooks beside the door to the garage"}
+      {"f": "laundry-room-1", "x": 224, "y": 292, "dir": -30, "cap": "Entering laundry room"},
+      {"f": "laundry-room-2", "x": 224, "y": 302, "dir": 5, "cap": "Laundry room with door to the garage on right"},
+      {"f": "laundry-room-3", "x": 250, "y": 300, "dir": -90, "cap": "Laundry room cabinets"},
+      {"f": "laundry-room-4", "x": 262, "y": 255, "dir": 90, "cap": "Laundry room (coat hooks beside the door to the garage)"}
     ]},
     {"id": "hallway", "name": "Hallway", "photos": [
-      {"f": "hallway-1", "x": 142, "y": 25, "dir": -90, "cap": "Through the red doors from the living room"},
+      {"f": "hallway-1", "x": 142, "y": 25, "dir": -90, "cap": "Looking into hallway from the living room"},
       {"f": "hallway-2", "x": 92, "y": -25, "dir": 0, "cap": "From the primary bedroom door, looking toward Bedroom 3"},
-      {"f": "hallway-3", "x": 271, "y": -48, "dir": 160, "cap": "The hall bathroom door, with the living room doors beyond"}
+      {"f": "hallway-3", "x": 271, "y": -48, "dir": 160, "cap": "Hallway (from doorway of Bedroom 2), with closet and entrance to hall bathroom"}
     ]},
     {"id": "hall-bathroom", "name": "Hall Bathroom", "photos": [
-      {"f": "hall-bathroom-1", "x": 204, "y": 6, "dir": 90, "cap": "From the door, the vanity is on the right and the toilet is past it"},
-      {"f": "hall-bathroom-2", "x": 200, "y": 75, "dir": -140, "cap": "The vanity and medicine cabinet, with the door on the right"},
-      {"f": "hall-bathroom-5", "x": 202, "y": 50, "dir": 175, "cap": "The toilet and the vanity"},
-      {"f": "hall-bathroom-3", "x": 186, "y": 62, "dir": 0, "cap": "The tub and shower"},
-      {"f": "hall-bathroom-4", "x": 205, "y": 58, "dir": -5, "cap": "The shower"},
-      {"f": "hall-bathroom-6", "x": 212, "y": 80, "dir": -80, "cap": "The tub, with the door on the left"},
-      {"f": "hall-bathroom-7", "x": 196, "y": 40, "dir": -95, "cap": "Looking out the door toward the hall closet"}
+      {"f": "hall-bathroom-1", "x": 204, "y": 6, "dir": 90, "cap": "Hall bathroom"},
+      {"f": "hall-bathroom-2", "x": 200, "y": 75, "dir": -140, "cap": "Hall bathroom"},
+      {"f": "hall-bathroom-5", "x": 202, "y": 50, "dir": 175, "cap": "Hall bathroom"},
+      {"f": "hall-bathroom-3", "x": 186, "y": 62, "dir": 0, "cap": "Hall bath shower"},
+      {"f": "hall-bathroom-4", "x": 205, "y": 58, "dir": -5, "cap": "Hall bath shower"},
+      {"f": "hall-bathroom-6", "x": 212, "y": 80, "dir": -80, "cap": "Hall bathroom"},
+      {"f": "hall-bathroom-7", "x": 196, "y": 40, "dir": -95, "cap": "Hall bathroom"}
     ]},
     {"id": "bedroom-2", "name": "Bedroom 2", "photos": [
-      {"f": "bedroom-2-1", "x": 271, "y": -64, "dir": -75, "cap": "Looking in from the door"},
-      {"f": "bedroom-2-2", "x": 281, "y": -110, "dir": 5, "cap": "The big window"},
-      {"f": "bedroom-2-3", "x": 355, "y": -170, "dir": 95, "cap": "The closet and the door to the hall"},
-      {"f": "bedroom-2-4", "x": 347, "y": -140, "dir": 100, "cap": "The closet, open"}
+      {"f": "bedroom-2-1", "x": 271, "y": -64, "dir": -75, "cap": "Bedroom 2"},
+      {"f": "bedroom-2-2", "x": 281, "y": -110, "dir": 5, "cap": "Bedroom 2"},
+      {"f": "bedroom-2-3", "x": 355, "y": -170, "dir": 95, "cap": "Bedroom 2 (closet and the door to the hall)"},
+      {"f": "bedroom-2-4", "x": 347, "y": -140, "dir": 100, "cap": "Bedroom 2 (closet)"}
     ]},
     {"id": "bedroom-3", "name": "Bedroom 3", "photos": [
-      {"f": "bedroom-3-4", "x": 318, "y": -15, "dir": 40, "cap": "Looking in from the hall"},
-      {"f": "bedroom-3-2", "x": 314, "y": 100, "dir": -45, "cap": "The arched window"},
-      {"f": "bedroom-3-1", "x": 414, "y": 80, "dir": -150, "cap": "The closet doors and the door to the hall"},
-      {"f": "bedroom-3-3", "x": 304, "y": 106, "dir": 180, "cap": "Inside the closet"}
+      {"f": "bedroom-3-4", "x": 318, "y": -15, "dir": 40, "cap": "Bedroom 3"},
+      {"f": "bedroom-3-2", "x": 314, "y": 100, "dir": -45, "cap": "Bedroom 3"},
+      {"f": "bedroom-3-1", "x": 414, "y": 80, "dir": -150, "cap": "Bedroom 3 (closet on left)"},
+      {"f": "bedroom-3-3", "x": 304, "y": 106, "dir": 180, "cap": "Bedroom 3 (inside the closet)"}
     ]},
     {"id": "primary-bedroom", "name": "Primary Bedroom", "photos": [
-      {"f": "primary-bedroom-1", "x": 76, "y": -30, "dir": 195, "cap": "From the hall door, looking at the back windows"},
-      {"f": "primary-bedroom-6", "x": 37, "y": -180, "dir": 140, "cap": "The wardrobe and the two back windows"},
-      {"f": "primary-bedroom-5", "x": 65, "y": -190, "dir": 100, "cap": "The wardrobe, with the hall door on the left"},
-      {"f": "primary-bedroom-3", "x": 61, "y": -30, "dir": -125, "cap": "A back window on the left, the TV shelf on the right"},
-      {"f": "primary-bedroom-2", "x": 22, "y": -15, "dir": -80, "cap": "The TV shelf, with the bathroom door at the far end"},
-      {"f": "primary-bedroom-4", "x": -56, "y": -110, "dir": 0, "cap": "The bathroom door, the TV shelf and the hall door"}
+      {"f": "primary-bedroom-1", "x": 76, "y": -30, "dir": 195, "cap": "Primary Bedroom (from the hall door)"},
+      {"f": "primary-bedroom-6", "x": 37, "y": -180, "dir": 140, "cap": "Primary Bedroom"},
+      {"f": "primary-bedroom-5", "x": 65, "y": -190, "dir": 100, "cap": "Primary Bedroom"},
+      {"f": "primary-bedroom-3", "x": 61, "y": -30, "dir": -125, "cap": "Primary Bedroom"},
+      {"f": "primary-bedroom-2", "x": 22, "y": -15, "dir": -80, "cap": "Primary Bedroom (looking toward entrance to primary bath)"},
+      {"f": "primary-bedroom-4", "x": -56, "y": -110, "dir": 0, "cap": "Primary Bedroom (door to primary bath on the left)"}
     ]},
     {"id": "primary-bathroom", "name": "Primary Bathroom", "photos": [
-      {"f": "primary-bathroom-1", "x": 90, "y": -176, "dir": -25, "cap": "From the bedroom door, the double vanity and the corner tub"},
-      {"f": "primary-bathroom-2", "x": 100, "y": -178, "dir": 8, "cap": "The corner tub, the toilet and the shower"},
-      {"f": "primary-bathroom-3", "x": 197, "y": -128, "dir": -125, "cap": "The vanity, the glass-block window and the tub"},
-      {"f": "primary-bathroom-4", "x": 147, "y": -185, "dir": 55, "cap": "The shower and the doors to the closet"}
+      {"f": "primary-bathroom-1", "x": 90, "y": -176, "dir": -25, "cap": "Primary bath (looking in from bedroom doorway)"},
+      {"f": "primary-bathroom-2", "x": 100, "y": -178, "dir": 8, "cap": "Primary bath (looking in from bedroom doorway)"},
+      {"f": "primary-bathroom-3", "x": 197, "y": -128, "dir": -125, "cap": "Primary bath (looking toward bedroom doorway)"},
+      {"f": "primary-bathroom-4", "x": 147, "y": -185, "dir": 55, "cap": "Primary bath (closet entrance on the right)"}
     ]},
     {"id": "primary-closet", "name": "Primary Closet", "photos": [
       {"f": "primary-closet-1", "x": 202, "y": -138, "dir": 160, "cap": "Looking into the closet from the bathroom"},
-      {"f": "primary-closet-2", "x": 168, "y": -105, "dir": 60, "cap": "The shoe rack just inside the doors"},
-      {"f": "primary-closet-5", "x": 112, "y": -105, "dir": 0, "cap": "Shelves along both walls"},
-      {"f": "primary-closet-4", "x": 140, "y": -100, "dir": -35, "cap": "The skylight"},
-      {"f": "primary-closet-3", "x": 168, "y": -85, "dir": 160, "cap": "A corner of the closet"},
-      {"f": "primary-closet-6", "x": 130, "y": -75, "dir": -45, "cap": "Shelves beside the door back to the bathroom"}
+      {"f": "primary-closet-2", "x": 168, "y": -105, "dir": 60, "cap": "Looking into the closet from the bathroom"},
+      {"f": "primary-closet-5", "x": 112, "y": -105, "dir": 0, "cap": "Primary closet"},
+      {"f": "primary-closet-4", "x": 140, "y": -100, "dir": -35, "cap": "Primary closet"},
+      {"f": "primary-closet-3", "x": 168, "y": -85, "dir": 160, "cap": "Primary closet"},
+      {"f": "primary-closet-6", "x": 130, "y": -75, "dir": -45, "cap": "Primary closet (doorway to primary bath on the left)"}
     ]}
   ]
 };
