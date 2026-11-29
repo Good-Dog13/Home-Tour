@@ -115,7 +115,7 @@ window.HOUSE = {
       {"f": "dining-area-1", "x": -110, "y": 350, "dir": -10, "cap": "From the dining area, looking toward the front of the house"}
     ]},
     {"id": "den", "name": "Office/Sunroom", "photos": [
-      {"f": "den-1", "x": -125, "y": 310, "dir": 180, "cap": "Looking into the office/sun room from its doorway"},
+      {"f": "den-1", "x": -125, "y": 310, "dir": 180, "cap": "Looking into the office/sunroom from its doorway"},
       {"f": "den-2", "x": -190, "y": 330, "dir": 200, "cap": "The office/sunroom (looking toward back of house)"},
       {"f": "den-3", "x": -190, "y": 290, "dir": 165, "cap": "The office/sunroom (looking toward back of house)"}
     ]},
