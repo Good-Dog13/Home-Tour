@@ -27,8 +27,8 @@ A tap-through photo tour of the new house. You can pick a room on the house plan
 
 1. Open the editor (link above). Click a room, then drag the squares on its walls or the circles on its corners. Doors, windows, counters, room names and photo spots can all be dragged too. Select a photo spot to change its caption.
 2. Your changes save in that browser as you go, so you can close the page and come back later. **Preview the tour** shows the tour with your changes, in that browser only.
-3. When it looks right, choose **Save to the site** and follow the three steps. They copy the new `plan-data.js`, open it on GitHub, and replace its contents.
-4. The site updates within a few minutes. Reload the editor and the label at the top should say **Matches the site**.
+3. When it looks right, choose **Save to the site** and follow the three steps. They copy the new `plan-data.js`, open it on GitHub, and replace its contents. Before pasting, check that the top-right corner of GitHub shows **Good-Dog13**. If GitHub asks to fork the repository, says you don't have write access, or offers to open a pull request, it's signed in to a different account and the change won't reach the site. Sign out, sign in as Good-Dog13, and open the link again.
+4. The site updates within a few minutes. Reload the editor and the label at the top should say **Matches the site**. If it still says **Changes not on the site yet** after five minutes, the save didn't reach the site.
 
 ## Editing captions
 
@@ -45,6 +45,7 @@ Things worth knowing:
 - Turn off **Keep corners square** to drag a corner to any angle. It snaps to other rooms' corners so shared walls stay lined up.
 - The **Add** menu places doors and windows (click a wall) and fixtures such as a shower, tub, toilet or vanity (click where it goes). Select a fixture to type its size or turn it.
 - Editing the plan on a different computer starts from what's on the site. Unsaved changes stay in the browser where you made them.
+- The browser also remembers which version of the site your changes started from. If the site has changed since then (for example, after an update made straight on GitHub), the editor doesn't load the old changes. It asks first, because saving them would undo the newer changes on the site. You can keep only your caption edits (they open on the captions screen, marked **Changed**, so you can check them), throw the old changes away, or, under **Other choice**, keep everything anyway.
 - Anyone who finds the editor's address can play with it, but nothing they do reaches the site unless they can sign in to this GitHub account.
 
 ## Editing by hand

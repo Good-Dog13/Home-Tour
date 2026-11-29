@@ -132,6 +132,9 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
 .capfoot{padding:12px 22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
 .capfoot .hint{margin-right:auto;color:var(--muted);font-size:.85rem}
 #capsTitle:focus{outline:none}
+.dlg .warnbox{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px}
+.dlg .choices{display:flex;flex-wrap:wrap;gap:10px}
+.dlg .choices .btn{flex:1 1 auto;white-space:normal;text-align:center}
 @media (max-width:600px){
   .dlg{padding:8px}
   .dlg .box.wide{height:calc(100% - 16px)}
@@ -263,7 +266,7 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
   </div>
 </header>
 <div class="banner" id="draftBar" hidden>
-  <span>You have changes from earlier that aren't on the site yet. They're loaded below.</span>
+  <span id="draftMsg">You have changes from earlier that aren't on the site yet. They're loaded below.</span>
   <button type="button" class="btn" id="draftDiscard">Throw them away and start from the site</button>
   <button type="button" class="btn" id="draftKeep">Keep editing</button>
 </div>
@@ -290,13 +293,14 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
 <div class="dlg" id="saveDlg" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
   <div class="box">
     <h2 id="saveTitle">Save your changes to the site</h2>
+    <p class="warnbox" id="saveStale" hidden><b>These changes were started from an older version of the site.</b> Saving them would undo the newer changes on the site, such as moved walls and doors. To keep only your caption edits, close this, reload the editor, and choose <b>Keep only my caption edits</b>.</p>
     <p>This page can't change GitHub by itself, so saving takes three quick steps.</p>
     <ol>
       <li><button type="button" class="btn primary" id="copyBtn">Copy the new plan</button> <span id="copyMsg" class="ok"></span></li>
-      <li><a class="btn" id="ghLink" href="#" target="_blank" rel="noopener">Open plan-data.js on GitHub</a><br>It opens GitHub's editor for that file. Sign in as Good-Dog13 if it asks.</li>
-      <li>Click inside GitHub's editor, select everything (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), paste (<kbd>Ctrl</kbd>+<kbd>V</kbd> or <kbd>Cmd</kbd>+<kbd>V</kbd>), then choose <b>Commit changes</b> twice.</li>
+      <li><a class="btn" id="ghLink" href="#" target="_blank" rel="noopener">Open plan-data.js on GitHub</a><br>It opens GitHub's editor for that file. <b>Check that the top-right corner of GitHub shows Good-Dog13.</b> If GitHub asks you to fork the repository, or says you don't have write access, it's signed in to another account. Stop there, sign out, sign in as Good-Dog13, and open this link again.</li>
+      <li>Click inside GitHub's editor, select everything (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), paste (<kbd>Ctrl</kbd>+<kbd>V</kbd> or <kbd>Cmd</kbd>+<kbd>V</kbd>), then choose <b>Commit changes</b> twice. If GitHub then offers to open a pull request, the change went to a copy, not the site: close that page and check the account.</li>
     </ol>
-    <p>The site updates within a few minutes. Reload this editor afterward and the label at the top will say <b>Matches the site</b>.</p>
+    <p>The site updates within a few minutes. Reload this editor afterward: the label at the top should say <b>Matches the site</b>. If it still says <b>Changes not on the site yet</b> after five minutes, the save didn't reach the site.</p>
     <details>
       <summary>Other ways to save</summary>
       <p style="margin:10px 0">Download the file, then on GitHub choose <b>Add file &gt; Upload files</b> and drop it in. A file with the same name replaces the old one.</p>
@@ -305,6 +309,23 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
       <textarea id="fileText" readonly aria-label="The new plan-data.js"></textarea>
     </details>
     <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="saveClose">Close</button></div>
+  </div>
+</div>
+
+<div class="dlg" id="staleDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="staleTitle" aria-describedby="staleText">
+  <div class="box">
+    <h2 id="staleTitle">Unsaved changes from an older version of the site</h2>
+    <p id="staleText">This browser kept changes made here earlier, but the site has changed since they were started. Saving them as they are would undo the newer changes on the site, such as moved walls and doors.</p>
+    <p><b id="staleCapsNote"></b></p>
+    <div class="choices">
+      <button type="button" class="btn primary" id="staleCaps">Keep only my caption edits</button>
+      <button type="button" class="btn" id="staleDiscard">Throw them away and start from the site</button>
+    </div>
+    <details>
+      <summary>Other choice</summary>
+      <p style="margin:10px 0">Keep everything, including the older floor plan. Saving after this would replace the newer plan on the site.</p>
+      <button type="button" class="btn danger" id="staleKeep">Keep everything anyway</button>
+    </details>
   </div>
 </div>
 
@@ -332,6 +353,7 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
 "use strict";
 const PD = window.PlanDraw;
 const KEY = "home-tour:draft";
+const BASEKEY = "home-tour:draft-base";   /* the version of the site a draft was started from */
 const clone = o => JSON.parse(JSON.stringify(o));
 const SITE = clone(window.HOUSE), SITE_JSON = JSON.stringify(SITE);
 const $ = id => document.getElementById(id);
@@ -348,9 +370,17 @@ const KINDS = {room:"Room", other:"Closet, storage or garage", outdoor:"Outdoors
 /* ---------- state ---------- */
 let H = clone(SITE);
 let draftOnLoad = false;
+/* a draft started from an older version of the site waits here, unused, until Rob chooses what to do with it */
+let stale = null;
+let draftBase = SITE_JSON;
 try{
   const d = localStorage.getItem(KEY);
-  if(d && d !== SITE_JSON){ H = JSON.parse(d); draftOnLoad = true; }
+  if(d && d !== SITE_JSON){
+    const b = localStorage.getItem(BASEKEY);
+    if(b === SITE_JSON){ H = JSON.parse(d); draftOnLoad = true; }
+    else stale = {plan: JSON.parse(d), base: b};   /* b is null for drafts kept before this check existed */
+  }
+  else{ localStorage.removeItem(KEY); localStorage.removeItem(BASEKEY); }   /* nothing left that isn't on the site */
 }catch(e){}
 const undoStack = [], redoStack = [];
 /* sel: {k:"room", i, e, v} | {k:"op", i} | {k:"fx", i} | {k:"cam", r, p} */
@@ -714,7 +744,15 @@ function setStatus(){
   $("redo").disabled = !redoStack.length;
 }
 function persist(){
-  try{ const j = JSON.stringify(H); if(j === SITE_JSON) localStorage.removeItem(KEY); else localStorage.setItem(KEY, j); }catch(e){}
+  try{
+    const j = JSON.stringify(H);
+    if(j === SITE_JSON){ localStorage.removeItem(KEY); localStorage.removeItem(BASEKEY); }
+    else{
+      localStorage.setItem(KEY, j);
+      /* remember which version of the site these changes were started from */
+      if(draftBase == null) localStorage.removeItem(BASEKEY); else localStorage.setItem(BASEKEY, draftBase);
+    }
+  }catch(e){}
   setStatus();
 }
 function commit(prevJson){
@@ -1152,6 +1190,8 @@ function centerOn(ph){
 
 /* ---------- keyboard ---------- */
 window.addEventListener("keydown", e => {
+  /* nothing else happens until Rob decides what to do with an old draft */
+  if(!$("staleDlg").hidden){ if(e.key === "Escape") e.preventDefault(); return; }
   const typing = e.target.closest && e.target.closest("input,textarea,select");
   const mod = e.ctrlKey || e.metaKey;
   if(mod && e.key.toLowerCase() === "z" && !typing){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
@@ -1218,6 +1258,7 @@ function openSave(){
   $("fileText").value = PD.serialize(H);
   $("ghLink").href = ghEditUrl();
   $("copyMsg").textContent = "";
+  $("saveStale").hidden = draftBase === SITE_JSON || JSON.stringify(H) === SITE_JSON;
   $("saveDlg").hidden = false;
   $("copyBtn").focus();
 }
@@ -1241,7 +1282,7 @@ $("dlBtn").addEventListener("click", () => {
 $("draftKeep").addEventListener("click", () => { $("draftBar").hidden = true; });
 $("draftDiscard").addEventListener("click", () => {
   const prev = JSON.stringify(H);
-  H = clone(SITE); sel = null; commit(prev); $("draftBar").hidden = true; render(); renderPanel();
+  H = clone(SITE); sel = null; draftBase = SITE_JSON; commit(prev); $("draftBar").hidden = true; render(); renderPanel();
 });
 
 /* ---------- all captions on one screen ---------- */
@@ -1331,6 +1372,62 @@ $("capsDone").addEventListener("click", closeCaps);
 $("capsSave").addEventListener("click", () => { closeCaps(); openSave(); });
 $("capsPreview").addEventListener("click", persist);
 
+/* ---------- a draft started from an older version of the site ---------- */
+const capMap = plan => { const m = {}; ((plan && plan.tour) || []).forEach(t => (t.photos || []).forEach(p => { if(p && typeof p.cap === "string") m[p.f] = p.cap; })); return m; };
+let afterStale = null;   /* what to open once Rob has chosen, such as the captions screen */
+/* captions Rob changed in the old draft, for photos still on the site, that the site doesn't already have */
+function staleCapEdits(){
+  if(!stale) return [];
+  let basePlan = null;
+  try{ basePlan = stale.base ? JSON.parse(stale.base) : null; }catch(e){}
+  const now = capMap(SITE), then = basePlan ? capMap(basePlan) : now, out = [];
+  Object.entries(capMap(stale.plan)).forEach(([f, cap]) => {
+    if(!(f in now)) return;
+    const ref = f in then ? then[f] : now[f];
+    if(cap !== ref && cap !== now[f]) out.push({f, cap});
+  });
+  return out;
+}
+function openStale(){
+  const n = staleCapEdits().length;
+  $("staleCapsNote").textContent = n
+    ? `${n} caption${n === 1 ? "" : "s"} in them ${n === 1 ? "differs" : "differ"} from the site. You can keep just ${n === 1 ? "that one" : "those"} and check ${n === 1 ? "it" : "them"} on the captions screen before saving.`
+    : "None of the captions in them differ from the site, so there's nothing in them to keep.";
+  $("staleCaps").hidden = !n;
+  $("staleDlg").hidden = false;
+  (n ? $("staleCaps") : $("staleDiscard")).focus();
+}
+function closeStale(){
+  stale = null;
+  $("staleDlg").hidden = true;
+  setStatus(); render(); renderPanel();
+  if(afterStale){ const f = afterStale; afterStale = null; f(); }
+  else $("saveBtn").focus();
+}
+$("staleCaps").addEventListener("click", () => {
+  const edits = staleCapEdits(), prev = JSON.stringify(H), byFile = {};
+  edits.forEach(x => { byFile[x.f] = x.cap; });
+  H.tour.forEach(t => t.photos.forEach(p => { if(p.f in byFile) p.cap = byFile[p.f]; }));
+  draftBase = SITE_JSON;
+  if(JSON.stringify(H) !== prev) commit(prev); else persist();
+  afterStale = openCaps;   /* show the kept captions, each marked Changed */
+  closeStale();
+});
+$("staleDiscard").addEventListener("click", () => {
+  try{ localStorage.removeItem(KEY); localStorage.removeItem(BASEKEY); }catch(e){}
+  draftBase = SITE_JSON;
+  closeStale();
+});
+$("staleKeep").addEventListener("click", () => {
+  const prev = JSON.stringify(H);
+  H = stale.plan; draftBase = stale.base;   /* the old base stays, so the warning comes back next time */
+  commit(prev);
+  $("draftMsg").textContent = "These changes were started from an older version of the site. Saving them would undo the newer changes there.";
+  $("draftBar").hidden = false;
+  closeStale();
+});
+$("staleDlg").addEventListener("keydown", e => { if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); } });
+
 /* ---------- start ---------- */
 new ResizeObserver(() => {
   if(!svg.clientWidth) return;
@@ -1343,7 +1440,11 @@ $("draftBar").hidden = !draftOnLoad;
 setStatus();
 renderPanel();
 /* editor.html#captions opens straight to the captions screen */
-if(location.hash === "#captions") openCaps();
+if(stale){
+  if(location.hash === "#captions") afterStale = openCaps;
+  openStale();
+}
+else if(location.hash === "#captions") openCaps();
 /* used by automated checks */
 window.__editor = {
   get house(){ return H; }, get sel(){ return sel; },
