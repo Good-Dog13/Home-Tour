@@ -23,7 +23,7 @@ window.HOUSE = {
     {"id": "hcl2", "kind": "other", "poly": [[224,0],[291,0],[291,28],[224,28]]},
     {"id": "dining-area", "kind": "room", "poly": [[-138,235],[60,235],[60,385],[-138,385]], "label": [-40,310], "lines": ["Dining", "Area"], "short": ["Dining"]},
     {"id": "kitchen", "kind": "room", "poly": [[60,235],[216,235],[216,325],[192,325],[192,381],[216,381],[216,515],[60,515]], "label": [132,440], "lines": ["Kitchen"]},
-    {"id": "den", "kind": "room", "poly": [[-318,235],[-138,235],[-138,385],[-318,385]], "label": [-228,310], "lines": ["Den"]},
+    {"id": "den", "kind": "room", "poly": [[-318,235],[-138,235],[-138,385],[-318,385]], "label": [-228,310], "lines": ["Office/", "Sunroom"]},
     {"id": "laundry-room", "kind": "room", "poly": [[216,235],[312,235],[312,325],[216,325]], "label": [264,280], "lines": ["Laundry"], "shortAxis": 0},
     {"id": "pantry", "kind": "other", "poly": [[192,325],[216,325],[216,381],[192,381]]},
     {"id": "garage", "kind": "other", "poly": [[216,325],[470,325],[470,605],[216,605]], "label": [343,470], "lines": ["Garage"]},
@@ -114,7 +114,7 @@ window.HOUSE = {
     {"id": "dining-area", "name": "Dining Area", "photos": [
       {"f": "dining-area-1", "x": -110, "y": 350, "dir": -10, "cap": "From the dining area, looking toward the front of the house"}
     ]},
-    {"id": "den", "name": "Den", "photos": [
+    {"id": "den", "name": "Office/Sunroom", "photos": [
       {"f": "den-1", "x": -125, "y": 310, "dir": 180, "cap": "Looking into the office/sun room from its doorway"},
       {"f": "den-2", "x": -190, "y": 330, "dir": 200, "cap": "The office/sunroom (looking toward back of house)"},
       {"f": "den-3", "x": -190, "y": 290, "dir": 165, "cap": "The office/sunroom (looking toward back of house)"}
