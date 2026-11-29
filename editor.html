@@ -112,6 +112,39 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
 .dlg textarea{width:100%;min-height:140px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
 .dlg .ok{color:var(--accent);font-weight:700}
 
+/* all captions at once: a fixed header and footer around a scrolling list */
+.dlg .box.wide{max-width:900px;height:calc(100% - 32px);padding:0;gap:0;overflow:hidden}
+.caphead{padding:18px 22px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.caphead p{margin:0;color:var(--muted);font-size:.92rem}
+.caphead .count{color:var(--warn-ink);font-weight:700}
+.caprooms{display:flex;flex-wrap:wrap;gap:6px}
+.caprooms .btn{min-height:30px;padding:3px 10px;font-size:.85rem}
+.capbody{flex:1;min-height:0;overflow:auto;padding:6px 22px 22px;scroll-padding-top:8px}
+.capbody section{padding-top:14px}
+.capbody h3{font-size:1.05rem;margin-bottom:4px}
+.capitem{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.capitem img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--floor-off)}
+.capmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:28px;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.capmeta .tag{background:var(--warn-bg);color:var(--warn-ink);border-radius:999px;padding:1px 9px;font-weight:700}
+.capmeta .btn{min-height:28px;padding:2px 9px;font-size:.82rem}
+.dlg .capitem textarea{min-height:0;font:16px/1.4 var(--body);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical}
+.dlg .capitem textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+.capfoot{padding:12px 22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.capfoot .hint{margin-right:auto;color:var(--muted);font-size:.85rem}
+#capsTitle:focus{outline:none}
+@media (max-width:600px){
+  .dlg{padding:8px}
+  .dlg .box.wide{height:calc(100% - 16px)}
+  .caphead,.capbody,.capfoot{padding-left:14px;padding-right:14px}
+  .caphead{padding-top:14px}
+  .caprooms{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:thin}
+  .caprooms .btn{flex:none}
+  .capitem{grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .capfoot{flex-wrap:nowrap;gap:8px}
+  .capfoot .btn{flex:1 1 auto;padding:6px 10px}
+  .capfoot .hint,.wide-only{display:none}
+}
+
 /* plan drawing (shared look with the tour) */
 .room{fill:var(--floor-off);stroke:none}
 .room.has{fill:var(--floor)}
@@ -224,6 +257,7 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
     </select>
     <button type="button" class="btn" id="addBtn">Add</button>
     <span class="sep"></span>
+    <button type="button" class="btn" id="capsBtn" title="See and change every photo caption on one screen">Edit captions</button>
     <a class="btn" id="previewLink" href="index.html?preview" target="_blank" rel="noopener">Preview the tour</a>
     <button type="button" class="btn primary" id="saveBtn">Save to the site</button>
   </div>
@@ -271,6 +305,23 @@ kbd{font:600 .8rem var(--body);border:1px solid var(--line);border-bottom-width:
       <textarea id="fileText" readonly aria-label="The new plan-data.js"></textarea>
     </details>
     <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="saveClose">Close</button></div>
+  </div>
+</div>
+
+<div class="dlg" id="capsDlg" hidden role="dialog" aria-modal="true" aria-labelledby="capsTitle">
+  <div class="box wide">
+    <div class="caphead">
+      <h2 id="capsTitle" tabindex="-1">Photo captions</h2>
+      <p>Type in any box. Changes are kept in this browser until you save them to the site. <span class="count" id="capsCount"></span></p>
+      <div class="caprooms" id="capsRooms" role="group" aria-label="Jump to a room"></div>
+    </div>
+    <div class="capbody" id="capsList"></div>
+    <div class="capfoot">
+      <span class="hint">Enter moves to the next caption.</span>
+      <a class="btn" id="capsPreview" href="index.html?preview" target="_blank" rel="noopener">Preview<span class="wide-only">&nbsp;the tour</span></a>
+      <button type="button" class="btn" id="capsDone">Done</button>
+      <button type="button" class="btn primary" id="capsSave">Save to the site</button>
+    </div>
   </div>
 </div>
 
@@ -689,8 +740,8 @@ function checkSel(){
   else if(sel.k === "fx" && !H.fixtures[sel.i]) sel = null;
   else if(sel.k === "cam" && !(H.tour[sel.r] && H.tour[sel.r].photos[sel.p])) sel = null;
 }
-function undo(){ if(!undoStack.length) return; redoStack.push(JSON.stringify(H)); H = JSON.parse(undoStack.pop()); if(sel && sel.k === "room"){ sel.e = null; sel.v = null; } checkSel(); persist(); render(); renderPanel(); }
-function redo(){ if(!redoStack.length) return; undoStack.push(JSON.stringify(H)); H = JSON.parse(redoStack.pop()); if(sel && sel.k === "room"){ sel.e = null; sel.v = null; } checkSel(); persist(); render(); renderPanel(); }
+function undo(){ if(!undoStack.length) return; redoStack.push(JSON.stringify(H)); H = JSON.parse(undoStack.pop()); if(sel && sel.k === "room"){ sel.e = null; sel.v = null; } checkSel(); persist(); render(); renderPanel(); if(!$("capsDlg").hidden) renderCaps(); }
+function redo(){ if(!redoStack.length) return; undoStack.push(JSON.stringify(H)); H = JSON.parse(redoStack.pop()); if(sel && sel.k === "room"){ sel.e = null; sel.v = null; } checkSel(); persist(); render(); renderPanel(); if(!$("capsDlg").hidden) renderCaps(); }
 
 /* ---------- pointer ---------- */
 svg.addEventListener("pointerdown", e => {
@@ -1111,6 +1162,8 @@ window.addEventListener("keydown", e => {
     if(addMode){ setAdd(false); return; }
     sel = null; render(); renderPanel(); return;
   }
+  /* while a dialog is open, keys belong to it, not to the plan behind it */
+  if(!$("saveDlg").hidden || !$("capsDlg").hidden) return;
   if((e.key === "Delete" || e.key === "Backspace") && sel){
     if(sel.k === "op"){ e.preventDefault(); change(() => { H.openings.splice(sel.i, 1); sel = null; }); }
     else if(sel.k === "fx"){ e.preventDefault(); change(() => { H.fixtures.splice(sel.i, 1); sel = null; }); }
@@ -1191,6 +1244,93 @@ $("draftDiscard").addEventListener("click", () => {
   H = clone(SITE); sel = null; commit(prev); $("draftBar").hidden = true; render(); renderPanel();
 });
 
+/* ---------- all captions on one screen ---------- */
+const capsDlg = $("capsDlg"), capsList = $("capsList");
+const siteCaps = {};
+SITE.tour.forEach(t => t.photos.forEach(p => { siteCaps[p.f] = p.cap; }));
+const tidyCap = s => s.replace(/\s+/g, " ").trim();
+let capFocusJson = null;   /* the plan as it was when the current caption box got focus, so one undo takes back one caption */
+const capAt = key => { const [r, k] = key.split(",").map(Number); return {r, k, ph: H.tour[r] && H.tour[r].photos[k]}; };
+function capsCount(){
+  let n = 0;
+  H.tour.forEach(t => t.photos.forEach(p => { if(p.f in siteCaps && p.cap !== siteCaps[p.f]) n++; }));
+  $("capsCount").textContent = n ? `${n} caption${n === 1 ? "" : "s"} changed so far.` : "";
+}
+function capItemState(r, k){
+  const ph = H.tour[r] && H.tour[r].photos[k], item = capsList.querySelector(`[data-item="${r},${k}"]`);
+  if(!ph || !item) return;
+  const dirty = ph.f in siteCaps && ph.cap !== siteCaps[ph.f];
+  item.querySelector(".tag").hidden = !dirty;
+  item.querySelector("[data-reset]").hidden = !dirty;
+}
+function renderCaps(){
+  const top = capsList.scrollTop;
+  $("capsRooms").innerHTML = H.tour.map((t, r) => `<button type="button" class="btn" data-jump="${r}">${esc(t.name)}</button>`).join("");
+  capsList.innerHTML = H.tour.map((t, r) => `<section id="caps-${r}"><h3>${r + 1}. ${esc(t.name)}</h3>` + t.photos.map((p, k) => `
+    <div class="capitem" data-item="${r},${k}">
+      <a href="photos/${esc(p.f)}.jpg" target="_blank" rel="noopener" title="Open the full photo"><img src="thumbs/${esc(p.f)}.jpg" alt="${esc(t.name)}, photo ${k + 1}" loading="lazy"></a>
+      <div>
+        <div class="capmeta"><label for="cap-${r}-${k}">Photo ${k + 1} of ${t.photos.length}</label><span class="tag" hidden>Changed</span><button type="button" class="btn" data-reset="${r},${k}" hidden>Put back the site's caption</button></div>
+        <textarea id="cap-${r}-${k}" data-cap="${r},${k}" rows="2" spellcheck="true">${esc(p.cap)}</textarea>
+      </div>
+    </div>`).join("") + `</section>`).join("");
+  H.tour.forEach((t, r) => t.photos.forEach((_, k) => capItemState(r, k)));
+  capsCount();
+  capsList.scrollTop = top;
+}
+function openCaps(){
+  renderCaps();
+  capsDlg.hidden = false;
+  capsList.scrollTop = 0;
+  $("capsTitle").focus();
+}
+function closeCaps(){
+  const a = document.activeElement;
+  if(a && a.dataset && a.dataset.cap) a.blur();   /* finish the caption being typed */
+  capsDlg.hidden = true;
+  $("capsBtn").focus();
+}
+capsList.addEventListener("focusin", e => { if(e.target.dataset.cap) capFocusJson = JSON.stringify(H); });
+capsList.addEventListener("input", e => {
+  if(!e.target.dataset.cap) return;
+  const {r, k, ph} = capAt(e.target.dataset.cap); if(!ph) return;
+  ph.cap = tidyCap(e.target.value);
+  persist(); capItemState(r, k); capsCount();
+});
+capsList.addEventListener("change", e => {
+  if(!e.target.dataset.cap) return;
+  const {r, k, ph} = capAt(e.target.dataset.cap); if(!ph) return;
+  ph.cap = tidyCap(e.target.value);
+  e.target.value = ph.cap;
+  if(capFocusJson && JSON.stringify(H) !== capFocusJson) commit(capFocusJson);
+  capFocusJson = JSON.stringify(H);
+  capItemState(r, k); capsCount(); render(); renderPanel();
+});
+capsList.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.shiftKey || e.isComposing || !e.target.dataset.cap) return;
+  e.preventDefault();
+  const all = [...capsList.querySelectorAll("textarea[data-cap]")], i = all.indexOf(e.target);
+  (all[i + 1] || $("capsDone")).focus();
+});
+capsList.addEventListener("click", e => {
+  const b = e.target.closest("[data-reset]"); if(!b) return;
+  const {r, k, ph} = capAt(b.dataset.reset); if(!ph || !(ph.f in siteCaps)) return;
+  change(() => { H.tour[r].photos[k].cap = siteCaps[ph.f]; });
+  const box = $(`cap-${r}-${k}`);
+  box.value = H.tour[r].photos[k].cap; capItemState(r, k); capsCount(); box.focus();
+});
+$("capsRooms").addEventListener("click", e => {
+  const b = e.target.closest("[data-jump]"); if(!b) return;
+  const s = $("caps-" + b.dataset.jump);
+  if(s) s.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+capsDlg.addEventListener("keydown", e => { if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeCaps(); } });
+capsDlg.addEventListener("click", e => { if(e.target === capsDlg) closeCaps(); });
+$("capsBtn").addEventListener("click", openCaps);
+$("capsDone").addEventListener("click", closeCaps);
+$("capsSave").addEventListener("click", () => { closeCaps(); openSave(); });
+$("capsPreview").addEventListener("click", persist);
+
 /* ---------- start ---------- */
 new ResizeObserver(() => {
   if(!svg.clientWidth) return;
@@ -1202,6 +1342,8 @@ new ResizeObserver(() => {
 $("draftBar").hidden = !draftOnLoad;
 setStatus();
 renderPanel();
+/* editor.html#captions opens straight to the captions screen */
+if(location.hash === "#captions") openCaps();
 /* used by automated checks */
 window.__editor = {
   get house(){ return H; }, get sel(){ return sel; },

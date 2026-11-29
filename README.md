@@ -7,6 +7,7 @@ A tap-through photo tour of the new house. You can pick a room on the house plan
 
 - The tour: https://good-dog13.github.io/Home-Tour/
 - The floor plan editor: https://good-dog13.github.io/Home-Tour/editor.html (the tour doesn't link to it)
+- All photo captions on one screen: https://good-dog13.github.io/Home-Tour/editor.html#captions
 
 ## What's in this folder
 
@@ -16,7 +17,7 @@ A tap-through photo tour of the new house. You can pick a room on the house plan
 | `plan-data.js` | The floor plan, the photo spots and the captions. This is the only file that changes when you edit the plan |
 | `plan-draw.js` | Drawing code shared by the tour and the editor. It doesn't need editing |
 | `editor.html` | The drag-and-drop floor plan editor |
-| `photos/` | 55 room photos, resized for the web with all photo metadata (including location) removed |
+| `photos/` | 54 room photos, resized for the web with all photo metadata (including location) removed |
 | `thumbs/` | Small versions of the same photos for the room lists |
 | `fonts/` | The two typefaces the pages use, so nothing loads from other sites |
 | `tools/build_single_file.py` | Builds the one-file version of the tour for email, Box or Drive |
@@ -28,6 +29,12 @@ A tap-through photo tour of the new house. You can pick a room on the house plan
 2. Your changes save in that browser as you go, so you can close the page and come back later. **Preview the tour** shows the tour with your changes, in that browser only.
 3. When it looks right, choose **Save to the site** and follow the three steps. They copy the new `plan-data.js`, open it on GitHub, and replace its contents.
 4. The site updates within a few minutes. Reload the editor and the label at the top should say **Matches the site**.
+
+## Editing captions
+
+1. Open the captions link above, or choose **Edit captions** at the top of the editor. Every photo is listed by room, in tour order, with its caption in a box. The room buttons at the top jump to a room.
+2. Type in any box. Enter moves to the next caption. A caption you've changed is marked **Changed**, and **Put back the site's caption** undoes just that one. **Undo** at the top of the editor also works.
+3. Choose **Save to the site** and follow the same three steps as above.
 
 Things worth knowing:
 
